@@ -1,3 +1,4 @@
+#import "background_shaders.h"
 #import <Foundation/Foundation.h>
 
 #include <chrono>
@@ -30,7 +31,7 @@ std::vector<std::string> g_shader_store_seeding;
 class Spiderman3App final : public rex::app::TitleApp {
  public:
   Spiderman3App() : TitleApp("spiderman3", kPPCImageConfig) {
-    spiderman3::PreferSynchronousShaderCompilation();
+    spiderman3::ConfigureShaders(background_shaders::Enabled(spiderman3::kBackgroundByDefault));
   }
 
  protected:

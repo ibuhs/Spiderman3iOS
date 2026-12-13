@@ -29,7 +29,9 @@ static void PreventAppNap() {
 class Spiderman3App : public rex::app::TitleApp {
  public:
   Spiderman3App() : TitleApp("spiderman3", kPPCImageConfig) {
-    spiderman3::PreferSynchronousShaderCompilation();
+    // SPIDERMAN3_BACKGROUND_SHADERS=1 or 0 stands for the switch in the iOS app's settings.
+    const char* background = std::getenv("SPIDERMAN3_BACKGROUND_SHADERS");
+    spiderman3::ConfigureShaders(background ? *background == '1' : spiderman3::kBackgroundByDefault);
   }
 
  protected:
