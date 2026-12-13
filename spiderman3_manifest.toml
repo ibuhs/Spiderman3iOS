@@ -1,0 +1,27 @@
+template_dir = "templates"
+
+[project]
+name = "spiderman3"
+sdk_version = "0.13.1"
+game_root = "input"
+
+# Version 0.0.0.1, media 5E753988. Every address below belongs to the executable whose hash is
+# pinned in disc-manifest.json.
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp, found by their register save and restore (std r13,152(r3) /
+# ld r13,152(r7)) before the first run.
+setjmp_address = 0x82B07BE0
+longjmp_address = 0x82B07990
+
+# The job queue, where a thread has counted a finished job off (game_fixes.cpp).
+[[entrypoint.midasm_hook]]
+address = 0x828A4B7C
+name = "Spiderman3JobFinished"
+registers = ["r27"]
+
+[[entrypoint.midasm_hook]]
+address = 0x828A4C24
+name = "Spiderman3BatchJobFinished"
+registers = ["r31"]

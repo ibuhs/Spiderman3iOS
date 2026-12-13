@@ -1,0 +1,13 @@
+{
+  "title": "Spider-Man 3",
+  "title_id": "415607E2",
+  "version": "0.0.0.1",
+  "discs": {
+    "1": {
+      "media_id": "5E753988",
+      "executables": {
+        "default.xex": "b1593898e3c6c9dc1e78957ed5c7507ccaec3d9914efa9cc734aa9ff33b0607e"
+      }
+    }
+  }
+}

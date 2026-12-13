@@ -1,0 +1,21 @@
+--- a/src/xenia/ui/metal/metal_presenter.mm
++++ b/src/xenia/ui/metal/metal_presenter.mm
+@@ -1333,7 +1333,17 @@
+       *submission_out = submission_id;
+     }
+     if (shared_event_) {
+-      [copy_command_buffer encodeSignalEvent:(id<MTLSharedEvent>)shared_event_ value:submission_id];
++      id<MTLSharedEvent> shared_event = (id<MTLSharedEvent>)shared_event_;
++      [copy_command_buffer encodeSignalEvent:shared_event value:submission_id];
++      // A command buffer the system refuses (iOS does, from an app in the
++      // background) never signals, and a paint waiting for it on this queue
++      // would hold up the queue forever.
++      [copy_command_buffer addCompletedHandler:^(id<MTLCommandBuffer> completed) {
++        if (completed.status != MTLCommandBufferStatusCompleted &&
++            shared_event.signaledValue < submission_id) {
++          shared_event.signaledValue = submission_id;
++        }
++      }];
+     }
+ 
+     [copy_command_buffer commit];
